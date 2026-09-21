@@ -1,0 +1,120 @@
+/* VERUSCAN AI - Digital Authenticity Lab Design System (Light Mode) */
+:root {
+  /* Surface & Background Colors */
+  --bg-main: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fcfdfe;
+  --bg-elevated: #ffffff;
+
+  /* Typography Colors */
+  --text-main: #0f172a;
+  --text-heading: #090d16;
+  --text-muted: #475569;
+  --text-dim: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Brand Accents - Deep Academic Blue & Royal Indigo */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-active: #1e40af;
+  --primary-soft: #eff6ff;
+  --primary-border: #bfdbfe;
+  --primary-text: #1d4ed8;
+
+  --accent-indigo: #4f46e5;
+  --accent-violet: #7c3aed;
+
+  /* Classification Verdict: REAL (Authentic Optical Photograph) */
+  --real-color: #059669;
+  --real-hover: #047857;
+  --real-bg: #ecfdf5;
+  --real-border: #a7f3d0;
+  --real-shadow: rgba(5, 150, 105, 0.12);
+
+  /* Classification Verdict: AI-GENERATED (Synthesized / Diffusion / GAN) */
+  --ai-color: #7c3aed;
+  --ai-hover: #6d28d9;
+  --ai-bg: #f5f3ff;
+  --ai-border: #ddd6fe;
+  --ai-shadow: rgba(124, 58, 237, 0.12);
+
+  /* Secondary Status Accents */
+  --warn-color: #d97706;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+
+  --danger-color: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+
+  /* 3D Depth & Elevation Tokens */
+  --border-light: #e2e8f0;
+  --border-card: #e2e8f0;
+  --border-bevel: #cbd5e1;
+
+  --shadow-3d-xs: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --shadow-3d-sm: 0 2px 4px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 0 rgba(255, 255, 255, 1) inset;
+  --shadow-3d-card: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.04), 0 1px 0 rgba(255, 255, 255, 1) inset;
+  --shadow-3d-elevated: 0 10px 20px -3px rgba(15, 23, 42, 0.06), 0 4px 6px -4px rgba(15, 23, 42, 0.03), 0 1px 0 rgba(255, 255, 255, 1) inset;
+  --shadow-3d-hover: 0 14px 28px -4px rgba(15, 23, 42, 0.09), 0 6px 10px -4px rgba(15, 23, 42, 0.04), 0 1px 0 rgba(255, 255, 255, 1) inset;
+  --shadow-inset-bevel: inset 0 2px 4px rgba(15, 23, 42, 0.04), inset 0 1px 2px rgba(15, 23, 42, 0.06);
+
+  /* Radius Tokens */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.03) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+/* Custom 3D Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+  border: 2px solid var(--bg-main);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
