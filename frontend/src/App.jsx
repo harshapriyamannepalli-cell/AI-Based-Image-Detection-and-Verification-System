@@ -3,6 +3,7 @@ import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import HomePage from './pages/HomePage';
 import AnalyzePage from './pages/AnalyzePage';
+import VideoAnalyzePage from './pages/VideoAnalyzePage';
 import HistoryPage from './pages/HistoryPage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import { checkHealth, getMLStatus } from './services/api';
@@ -79,6 +80,13 @@ export default function App() {
             previewUrl={previewUrl}
             onFileSelected={handleFileSelected}
             onClearFile={handleClearFile}
+            isBackendOnline={isBackendOnline}
+            onScanCompleted={handleScanCompleted}
+          />
+        )}
+
+        {activeTab === 'video' && (
+          <VideoAnalyzePage
             isBackendOnline={isBackendOnline}
             onScanCompleted={handleScanCompleted}
           />

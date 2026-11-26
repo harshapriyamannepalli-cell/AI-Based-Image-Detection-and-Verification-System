@@ -10,15 +10,24 @@ BATCH_SIZE = 16
 
 def get_data_augmentation_layers():
     """
-    Data augmentation layers for deep learning robustness.
-    Prevents overfitting by applying subtle geometric and color transformations.
+    Realistic training-only data augmentation pipeline.
+    Applies subtle geometric, lighting, and sensor transformations:
+    - Horizontal flipping
+    - Slight rotation (+/- 8%)
+    - Slight zoom / crop (+/- 8%)
+    - Contrast and brightness variance (+/- 12%)
+    - Micro-Gaussian sensor noise (simulating camera ISO variance)
+    
+    Prevents overfitting while preserving essential optical frequency traits.
     """
     return tf.keras.Sequential([
         tf.keras.layers.RandomFlip("horizontal"),
-        tf.keras.layers.RandomRotation(0.1),
-        tf.keras.layers.RandomZoom(0.1),
-        tf.keras.layers.RandomContrast(0.1),
-    ], name="data_augmentation")
+        tf.keras.layers.RandomRotation(0.08),
+        tf.keras.layers.RandomZoom(0.08),
+        tf.keras.layers.RandomContrast(0.12),
+        tf.keras.layers.RandomBrightness(0.12),
+        tf.keras.layers.GaussianNoise(0.02)
+    ], name="training_data_augmentation")
 
 def load_datasets(image_size=IMAGE_SIZE, batch_size=BATCH_SIZE):
     """
@@ -30,7 +39,7 @@ def load_datasets(image_size=IMAGE_SIZE, batch_size=BATCH_SIZE):
     val_dir = DATASET_DIR / "val"
     test_dir = DATASET_DIR / "test"
 
-    print(f"[DataLoader] Loading datasets from {DATASET_DIR}...")
+    print(f"[DataLoader] Loading standard datasets from {DATASET_DIR}...")
 
     # Class names mapping: REAL -> 0, AI_GENERATED -> 1
     class_names = ["REAL", "AI_GENERATED"]
@@ -76,3 +85,28 @@ def load_datasets(image_size=IMAGE_SIZE, batch_size=BATCH_SIZE):
     test_ds = test_ds.cache().prefetch(buffer_size=AUTOTUNE)
 
     return train_ds, val_ds, test_ds, class_names
+
+def load_community_test_dataset(image_size=IMAGE_SIZE, batch_size=BATCH_SIZE):
+    """
+    Loads dedicated real-world community holdout test dataset.
+    """
+    comm_test_dir = DATASET_DIR / "community_test"
+    class_names = ["REAL", "AI_GENERATED"]
+    
+    if not comm_test_dir.exists():
+        raise FileNotFoundError(f"Community test dataset directory not found at {comm_test_dir}")
+
+    comm_ds = tf.keras.utils.image_dataset_from_directory(
+        comm_test_dir,
+        labels="inferred",
+        label_mode="binary",
+        class_names=class_names,
+        color_mode="rgb",
+        batch_size=batch_size,
+        image_size=image_size,
+        shuffle=False
+    )
+
+    AUTOTUNE = tf.data.AUTOTUNE
+    comm_ds = comm_ds.cache().prefetch(buffer_size=AUTOTUNE)
+    return comm_ds, class_names

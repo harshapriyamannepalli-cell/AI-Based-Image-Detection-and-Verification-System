@@ -1,0 +1,60 @@
+{
+  "dataset_name": "AI Image Detection & Community Verification Benchmark",
+  "total_images": 1182,
+  "classes": {
+    "REAL": 585,
+    "AI_GENERATED": 597,
+    "balance_ratio": "49.5% REAL / 50.5% AI"
+  },
+  "domain_breakdown": {
+    "real_world_categories": [
+      "Smartphone Camera (Indoor & Outdoor)",
+      "Low-Light & High ISO Evening Photos",
+      "UI & Document Screenshots",
+      "Everyday Still Life Objects",
+      "Authentic Human Portraits",
+      "Agricultural Crops & Rural Fields",
+      "Farm Machinery, Harvesting & Irrigation",
+      "Crop Diseases & Farmland Soil"
+    ],
+    "ai_synthesis_categories": [
+      "Latent Diffusion Facial Portraits",
+      "Flux & Midjourney Landscapes",
+      "DALL-E Stylized Graphic Synthesis",
+      "GAN Checkerboard & Deconvolution Artifacts",
+      "Spectral Latent Frequency Patterns",
+      "Synthetic Glowing Agricultural Imagery"
+    ]
+  },
+  "splits": {
+    "train": {
+      "total": 742,
+      "REAL": 365,
+      "AI_GENERATED": 377,
+      "percentage": "62.8%"
+    },
+    "val": {
+      "total": 160,
+      "REAL": 80,
+      "AI_GENERATED": 80,
+      "percentage": "13.5%"
+    },
+    "test": {
+      "total": 160,
+      "REAL": 80,
+      "AI_GENERATED": 80,
+      "percentage": "13.5%"
+    },
+    "community_test": {
+      "total": 120,
+      "REAL": 60,
+      "AI_GENERATED": 60,
+      "description": "Dedicated holdout benchmark for real-world phone photos, compressed images, and screenshots"
+    }
+  },
+  "cleaning_report": {
+    "corrupted_images_removed": 0,
+    "duplicates_removed": 86,
+    "valid_samples_retained": 1182
+  }
+}

@@ -6,6 +6,7 @@ from database.db import close_db, init_db
 from routes.health_routes import health_bp
 from routes.predict_routes import predict_bp
 from routes.history_routes import history_bp
+from routes.auth_routes import auth_bp
 from ml.model_loader import ModelLoader
 
 def create_app(config_class=Config):
@@ -15,22 +16,20 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
-    # Enable CORS for React frontend
-    CORS(app, resources={r"/api/*": {"origins": "*"}})
+    origins = [item.strip() for item in str(app.config.get("CORS_ORIGINS", "*")).split(",") if item.strip()]
+    CORS(app, resources={r"/api/*": {"origins": origins, "supports_credentials": True}})
 
-    # Teardown database connection
     app.teardown_appcontext(close_db)
 
-    # Register API Blueprints
     app.register_blueprint(health_bp, url_prefix="/api")
+    app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(predict_bp, url_prefix="/api")
     app.register_blueprint(history_bp, url_prefix="/api")
 
-    # Global Error Handlers
     @app.errorhandler(413)
     def request_entity_too_large(error):
         return jsonify({
-            "error": "File size exceeds the 16MB limit.",
+            "error": "That file is too large for this prototype. Try a smaller image or a shorter video.",
             "code": "FILE_TOO_LARGE"
         }), 413
 
@@ -48,10 +47,8 @@ def create_app(config_class=Config):
             "code": "INTERNAL_SERVER_ERROR"
         }), 500
 
-    # Ensure database tables exist on launch
     with app.app_context():
         init_db()
-        # Warmup ML model
         try:
             ModelLoader.load_model()
         except Exception as e:
@@ -62,5 +59,5 @@ def create_app(config_class=Config):
 app = create_app()
 
 if __name__ == "__main__":
-    print(f"Starting AI Detector Backend on port {Config.PORT}...")
+    print(f"Starting Veruscan AI backend on port {Config.PORT}...")
     app.run(host="0.0.0.0", port=Config.PORT, debug=Config.DEBUG)

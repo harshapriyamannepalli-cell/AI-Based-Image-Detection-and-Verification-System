@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, History, BarChart3, Sparkles, Scan, Home } from 'lucide-react';
+import { ShieldCheck, History, BarChart3, Sparkles, Scan, Home, Video } from 'lucide-react';
 
 export default function Navbar({ activeTab, setActiveTab, isBackendOnline }) {
   return (
@@ -15,11 +15,11 @@ export default function Navbar({ activeTab, setActiveTab, isBackendOnline }) {
               <span>VERUSCAN</span>
               <span className="brand-title-tag">AI</span>
             </div>
-            <span className="brand-subtitle-text">Authenticity Verification Lab</span>
+            <span className="brand-subtitle-text">Verify What You See.</span>
           </div>
         </div>
 
-        {/* Navigation Tabs (Home, Analyze, History, Analytics) */}
+        {/* Navigation Tabs */}
         <nav className="navbar-nav">
           <button
             className={`nav-link-btn ${activeTab === 'home' ? 'active' : ''}`}
@@ -33,7 +33,14 @@ export default function Navbar({ activeTab, setActiveTab, isBackendOnline }) {
             onClick={() => setActiveTab('analyze')}
           >
             <Scan size={16} />
-            Analyze
+            Image Verify
+          </button>
+          <button
+            className={`nav-link-btn ${activeTab === 'video' ? 'active' : ''}`}
+            onClick={() => setActiveTab('video')}
+          >
+            <Video size={16} />
+            Video Verify
           </button>
           <button
             className={`nav-link-btn ${activeTab === 'history' ? 'active' : ''}`}
@@ -64,7 +71,7 @@ export default function Navbar({ activeTab, setActiveTab, isBackendOnline }) {
             onClick={() => setActiveTab('analyze')}
           >
             <Sparkles size={14} />
-            Verify Image
+            Verify Now
           </button>
         </div>
       </div>

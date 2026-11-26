@@ -1,0 +1,151 @@
+{
+  "timestamp": "2026-10-03 20:40:45",
+  "models": {
+    "mobilenetv2": {
+      "model_name": "MobileNetV2 (Baseline)",
+      "model_file": "mobilenetv2_detector.keras",
+      "accuracy": 100.0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0,
+      "specificity": 100.0,
+      "roc_auc": 1.0,
+      "avg_inference_time_ms": 57.43,
+      "model_size_mb": 22.76,
+      "total_parameters": 2435393,
+      "trainable_parameters": 1685569,
+      "confusion_matrix": {
+        "true_negatives_real": 80,
+        "false_positives_ai": 0,
+        "false_negatives_real": 0,
+        "true_positives_ai": 45
+      },
+      "total_test_samples": 125,
+      "classification_report": {
+        "REAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 80.0
+        },
+        "AI_GENERATED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 125.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 125.0
+        }
+      }
+    },
+    "efficientnetv2": {
+      "model_name": "EfficientNetV2B0 (Advanced)",
+      "model_file": "efficientnetv2_detector.keras",
+      "accuracy": 99.2,
+      "precision": 100.0,
+      "recall": 97.78,
+      "f1_score": 98.88,
+      "specificity": 100.0,
+      "roc_auc": 1.0,
+      "avg_inference_time_ms": 83.99,
+      "model_size_mb": 36.04,
+      "total_parameters": 6096721,
+      "trainable_parameters": 1549665,
+      "confusion_matrix": {
+        "true_negatives_real": 80,
+        "false_positives_ai": 0,
+        "false_negatives_real": 1,
+        "true_positives_ai": 44
+      },
+      "total_test_samples": 125,
+      "classification_report": {
+        "REAL": {
+          "precision": 0.9876543209876543,
+          "recall": 1.0,
+          "f1-score": 0.9937888198757764,
+          "support": 80.0
+        },
+        "AI_GENERATED": {
+          "precision": 1.0,
+          "recall": 0.9777777777777777,
+          "f1-score": 0.9887640449438202,
+          "support": 45.0
+        },
+        "accuracy": 0.992,
+        "macro avg": {
+          "precision": 0.9938271604938271,
+          "recall": 0.9888888888888889,
+          "f1-score": 0.9912764324097982,
+          "support": 125.0
+        },
+        "weighted avg": {
+          "precision": 0.9920987654320987,
+          "recall": 0.992,
+          "f1-score": 0.9919799009002721,
+          "support": 125.0
+        }
+      }
+    }
+  },
+  "comparison_table": [
+    {
+      "metric": "Accuracy",
+      "mobilenetv2": "100.0%",
+      "efficientnetv2": "99.2%",
+      "advanced_gain": "-0.8%"
+    },
+    {
+      "metric": "Precision",
+      "mobilenetv2": "100.0%",
+      "efficientnetv2": "100.0%",
+      "advanced_gain": "+0.0%"
+    },
+    {
+      "metric": "Recall",
+      "mobilenetv2": "100.0%",
+      "efficientnetv2": "97.78%",
+      "advanced_gain": "-2.22%"
+    },
+    {
+      "metric": "F1-Score",
+      "mobilenetv2": "100.0%",
+      "efficientnetv2": "98.88%",
+      "advanced_gain": "-1.12%"
+    },
+    {
+      "metric": "Specificity",
+      "mobilenetv2": "100.0%",
+      "efficientnetv2": "100.0%",
+      "advanced_gain": "+0.0%"
+    },
+    {
+      "metric": "Inference Time",
+      "mobilenetv2": "57.43 ms",
+      "efficientnetv2": "83.99 ms",
+      "advanced_gain": "+26.56 ms"
+    },
+    {
+      "metric": "Model Size",
+      "mobilenetv2": "22.76 MB",
+      "efficientnetv2": "36.04 MB",
+      "advanced_gain": "+13.28 MB"
+    },
+    {
+      "metric": "Parameters",
+      "mobilenetv2": "2,435,393",
+      "efficientnetv2": "6,096,721",
+      "advanced_gain": "+3,661,328"
+    }
+  ]
+}

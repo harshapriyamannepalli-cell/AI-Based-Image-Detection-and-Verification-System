@@ -772,3 +772,17 @@
 .spin {
   animation: spin 1s linear infinite;
 }
+
+/* Benchmark sample hover */
+.benchmark-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary) !important;
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.1) !important;
+}
+
+.benchmark-btn-hover:hover {
+  border-color: var(--primary) !important;
+  background-color: #ffffff !important;
+  transform: translateY(-1px);
+}
+

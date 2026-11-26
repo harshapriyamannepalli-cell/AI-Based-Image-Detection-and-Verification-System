@@ -9,7 +9,7 @@ export default function Footer() {
         <span>VERUSCAN AI &bull; Digital Authenticity Laboratory</span>
       </div>
       <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', maxWidth: '600px', margin: '0 auto' }}>
-        AI-Powered Image Authenticity Verification &bull; MobileNetV2 Deep Learning Transfer Pipeline &bull; SQLite Audit Records
+        AI-Powered Image Authenticity Verification &bull; EfficientNetV2B0 Deep Transfer Learning Pipeline &bull; Multi-Spectrum Signal Forensics &bull; SQLite Audit Records
       </p>
     </footer>
   );

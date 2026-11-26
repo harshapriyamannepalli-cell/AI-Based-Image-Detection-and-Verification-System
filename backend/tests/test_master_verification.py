@@ -1,19 +1,23 @@
 import io
 import os
+import sys
 import json
 import sqlite3
 import unittest
 from pathlib import Path
 from PIL import Image
 
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(BASE_DIR / "backend"))
+
 from app import create_app
 from database.db import get_db, init_db
 from ml.predictor import ImagePredictor, predict_single_image
 from ml.model_loader import ModelLoader
 
-BASE_DIR = Path(__file__).resolve().parent.parent.parent
 DATASET_DIR = BASE_DIR / "dataset"
-MODEL_PATH = BASE_DIR / "backend" / "model" / "ai_detector_cnn.keras"
+MODEL_PATH = BASE_DIR / "backend" / "model" / "efficientnetv2_detector.keras"
+
 
 class MasterVerificationTestSuite(unittest.TestCase):
     """
@@ -42,10 +46,10 @@ class MasterVerificationTestSuite(unittest.TestCase):
         self.assertTrue(MODEL_PATH.exists(), f"Model file exists at {MODEL_PATH}")
         loader = ModelLoader()
         status = loader.get_model_status()
-        self.assertTrue(status['weights_exist'])
-        model = loader.load_model()
+        self.assertTrue(status['models_available']['efficientnetv2']['weights_exist'])
+        model = loader.load_model("efficientnetv2")
         self.assertIsNotNone(model)
-        print("  [PASS] 6: Trained MobileNetV2 CNN weights loaded successfully.")
+        print("  [PASS] 6: Trained EfficientNetV2B0 CNN weights loaded successfully.")
 
     def test_03_real_image_prediction_and_label_mapping(self):
         """Check 4, 7, 8, 9: Real image prediction, mapping, and confidence score."""
