@@ -2,152 +2,218 @@
 
 An AI-powered web application designed to classify images as **REAL** or **AI-GENERATED** using deep learning. The project has also been extended to support video analysis, broadening its functionality from static image detection to video content analysis.
 
-## 🚀 Project Overview
+📌 Project Overview
 
-The AI-Based Image Detection and Verification System leverages deep learning techniques to analyze visual media and identify whether content is real or AI-generated.
+The AI-Based Image, Video Detection and Verification System is a web-based application designed to identify whether an image or video is REAL or AI-GENERATED using Artificial Intelligence and Deep Learning techniques.
 
-The application provides an interactive web interface, backend APIs for media analysis, detection results, scan history, and analytics.
+The system uses a trained Convolutional Neural Network (CNN) model to analyze uploaded images and provides prediction results. It also supports video analysis to help users identify potentially AI-generated or manipulated visual content.
+
+The application provides a user-friendly interface built with React and a Flask backend that handles requests and AI model predictions.
+
+🎯 Project Objective
+
+The main objective of this project is to develop an intelligent detection system that helps users verify the authenticity of digital visual content and identify potentially AI-generated images and videos.
 
 ### Extended Functionality
 
 The initial system focused on image detection. It was subsequently extended to incorporate video analysis, allowing the system to process video content in addition to images.
 
-## ✨ Features
+## ✨ Key Features
 
-- **Image Detection:** Classifies images as REAL or AI-GENERATED.
-- **Video Analysis:** Extended functionality for video content detection.
-- **Deep Learning:** Uses a CNN-based detection model with MobileNetV2 transfer learning for image analysis.
-- **REST API:** Flask-based backend for application communication.
-- **Interactive Frontend:** React-based interface for media uploads and displaying results.
-- **Scan History:** Stores and retrieves detection records.
-- **Analytics Dashboard:** Displays scan statistics and detection summaries.
-- **Image Validation:** Validates uploaded image files and processes them for inference.
-- **Model Evaluation:** Includes evaluation metrics and training visualizations.
+- **AI Image Detection:** Identifies whether an uploaded image is real or AI-generated.
+- **Video Detection:** Supports video uploads and analyzes visual content.
+- **Deep Learning Model:** Uses a trained CNN model for image classification.
+- **Instant Prediction:** Displays detection results after analysis.
+- **Confidence Score:** Provides prediction confidence where supported by the model.
+- **User-Friendly Interface:** Simple and interactive React-based frontend.
+- **Backend Integration:** Flask API handles image and video analysis requests.
+- **Analytics Dashboard:** Displays detection statistics and analysis information.
+- **Detection History:** Helps users review previous analysis results.
+- **Responsive Design:** Provides an accessible interface across different screen sizes.
 
-## 🛠️ Technologies Used
+## 🛠️ Technology Stack
 
-| Component | Technologies |
-|---|---|
-| Programming Language | Python |
-| Deep Learning | TensorFlow, Keras |
-| Model Architecture | MobileNetV2, CNN |
-| Backend | Flask, REST API |
-| Frontend | React.js, Vite |
-| Database | SQLite |
-| Image Processing | Pillow, NumPy |
-| Version Control | Git, GitHub |
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
 
-## 🏗️ Project Structure
+### Backend
+- Python
+- Flask
+- REST API
+
+### Artificial Intelligence & Machine Learning
+- TensorFlow
+- Keras
+- Convolutional Neural Network (CNN)
+- Deep Learning
+- Image Processing
+
+### Development Tools
+- Visual Studio Code
+- Git
+- GitHub
+- Python Virtual Environment
+- Node.js and npm
+
+## 🏗️ System Architecture
+
+The system follows a frontend-backend architecture integrated with a deep learning model.
+
+### Workflow
+
+1. **User:** Uploads an image or video through the web application.
+2. **Frontend (React.js):** Accepts the uploaded file and sends it to the backend.
+3. **Backend (Flask):** Receives the file and processes the analysis request.
+4. **AI Model (CNN):** Analyzes the image or video frames and predicts whether the content is REAL or AI-GENERATED.
+5. **Prediction Result:** The backend returns the analysis result to the frontend.
+6. **Display:** The frontend displays the prediction and available confidence information to the user.
+
+### Architecture Flow
+
+User → React Frontend → Flask Backend → CNN Model → Prediction → Result Display
+## 📸 Application Screenshots
+
+### 1. Home Page
+![Home Page](screenshots/Homepage.jpeg)
+
+### 2. Image Detection
+![Image Detection](screenshots/imagedetection.jpeg)
+
+### 3. Video Detection
+![Image Detection](screenshots/videodetection.jpeg)
+
+### 4. Analytics Dashboard
+![Analytics Dashboard](screenshots/analytics_database.jpeg)
+
+
+## 📂 Project Folder Structure
 
 ```text
 AI_detector/
+│
 ├── backend/
-│   ├── app.py
-│   ├── config.py
-│   ├── requirements.txt
 │   ├── database/
 │   ├── ml/
 │   ├── model/
 │   ├── routes/
+│   ├── scratch/
 │   ├── services/
 │   ├── tests/
-│   └── uploads/
+│   ├── uploads/
+│   ├── app.py
+│   ├── config.py
+│   └── requirements.txt
+│
+├── data/
+│   └── raw/
+│       ├── ai_generated/
+│       └── real/
+│
 ├── dataset/
 │   ├── train/
+│   ├── test/
 │   ├── val/
-│   └── test/
+│   └── community_test/
+│
 ├── frontend/
 │   ├── public/
-│   ├── src/
-│   ├── package.json
-│   └── vite.config.js
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       └── styles/
+│
+├── screenshots/
+│
+├── .gitignore
 └── README.md
 ```
 
 ## ⚙️ Installation and Setup
 
+Follow these steps to set up the project on your local machine.
+
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/harshapriyamannepalli-cell/AI-Image-Detection-System.git
-cd AI-Image-Detection-System
+git clone https://github.com/harshapriyamannepalli-cell/AI-Based-Image-Detection-and-Verification-System.git
 ```
 
-### 2. Set Up the Python Environment
+### 2. Navigate to the Project Folder
+
+```bash
+cd AI-Based-Image-Detection-and-Verification-System
+```
+
+### 3. Set Up the Python Backend
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment:
-
-**Windows:**
+Activate the virtual environment on Windows:
 
 ```bash
 .venv\Scripts\activate
 ```
 
-### 3. Install Backend Dependencies
+Install the backend dependencies:
 
 ```bash
-cd backend
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 ```
 
-### 4. Run the Backend
+### 4. Set Up the React Frontend
 
-```bash
-python app.py
-```
-
-### 5. Run the Frontend
-
-Open another terminal:
+Navigate to the frontend folder:
 
 ```bash
 cd frontend
+```
+
+Install the required packages:
+
+```bash
 npm install
+```
+## ▶️ How to Run the Application
+
+The application requires two separate terminals to run the backend and frontend.
+
+### 1. Start the Backend Server
+
+Open the first terminal in the project root directory and activate the virtual environment:
+
+```bash
+.venv\Scripts\activate
+```
+
+Run the Flask application:
+
+```bash
+python backend/app.py
+```
+
+### 2. Start the Frontend Server
+
+Open a second terminal and navigate to the frontend folder:
+
+```bash
+cd frontend
+```
+
+Start the React development server:
+
+```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your browser.
+### 3. Open the Application
 
-## 🧪 Testing
-
-The project includes automated testing for backend APIs and end-to-end functionality.
-
-Example test commands:
-
-```bash
-cd backend
-python -m unittest tests/test_api.py
-python -m unittest tests/test_e2e.py
-python -m unittest tests/test_master_verification.py
-```
-
-## 📸 Screenshots
-
-Screenshots of the application's interface and detection results can be added here.
-
-<!-- Add screenshots below -->
-<!-- ![Image Detection](screenshots/image-detection.png) -->
-<!-- ![Video Detection](screenshots/video-detection.png) -->
-
-## ⚠️ Limitations
-
-- Detection accuracy may vary depending on image quality and the generative model used.
-- Resizing high-resolution images may affect the visibility of subtle image artifacts.
-- Compression, blurring, and other image transformations may affect detection performance.
-- Video detection performance depends on the implementation of the video analysis pipeline.
-
-## 🔮 Future Enhancements
-
-- Improve detection accuracy across different image-generation models.
-- Explore video frame analysis and temporal feature extraction.
-- Investigate frequency-domain features.
-- Expand the dataset with more diverse real and AI-generated samples.
-- Improve performance and scalability for larger media uploads.
-
-## 👩‍💻 Project
-
-Developed as an academic project exploring deep learning-based detection and verification of AI-generated visual content.
+Open the local URL displayed in the frontend terminal in your web browser.
