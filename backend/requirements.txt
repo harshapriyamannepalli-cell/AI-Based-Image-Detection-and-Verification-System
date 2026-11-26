@@ -4,5 +4,6 @@ Pillow==10.4.0
 numpy==1.26.4
 python-dotenv==1.0.1
 Werkzeug==3.0.3
-opencv-python
+opencv-python-headless
 tensorflow
+gunicorn
