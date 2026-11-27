@@ -76,17 +76,9 @@ def create_app(config_class=Config):
 
     return app
 
-
 app = create_app()
 
-
 if __name__ == "__main__":
-    print(f"Starting Veruscan AI backend on port {Config.PORT}...")
-    app.run(
-        host="0.0.0.0",
-        port=Config.PORT,
-        debug=Config.DEBUG
-    )
+    app.run(host="0.0.0.0", port=Config.PORT, debug=Config.DEBUG)
 
 
-    
